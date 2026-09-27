@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# SEGGER Embedded Studio (firmware)
+firmware/**/Output/
+*.emSession
+*.jlink
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Environment / secrets
+.env
