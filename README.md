@@ -1,4 +1,7 @@
-# IMU Fitness & Gesture Tracker
+  ## Author
+  Om Patel, Computer Engineering Technology student at NAIT
+  [GitHub](https://github.com/ommpatel142) · [LinkedIn](https://www.linkedin.com/in/om-patel-swe/)
+  # IMU Fitness & Gesture Tracker
 
 An end-to-end motion tracking system that counts exercise reps and recognizes hand gestures using an STM32 microcontroller and an IMU sensor.
 
