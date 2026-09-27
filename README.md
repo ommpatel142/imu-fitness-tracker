@@ -5,7 +5,7 @@
 
 An end-to-end motion tracking system that counts exercise reps and recognizes hand gestures using an STM32 microcontroller and an IMU sensor.
 
-> 🚧 **Status:** In development
+> **Status:** In development
 
 ## Overview
 
