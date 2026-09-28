@@ -11,6 +11,10 @@ Purpose : Generic application start
 */
 
 #include <stdio.h>
+#include "clock.h"
+#include "gpio.h"
+#include "timer.h"
+#include "uart.h"
 
 
 /*********************************************************************
