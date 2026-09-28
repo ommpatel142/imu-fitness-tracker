@@ -34,7 +34,7 @@ IMU sensor → STM32 (I²C) → UART → Python processing → .NET workout app 
 - `docs/`: diagrams, wiring, screenshots
 
 ## Roadmap
-- [ ] Stream test data from STM32 over UART
+- [x] Stream test data from STM32 over UART
 - [ ] Read MPU6050 over I²C
 - [ ] Capture and plot data in Python
 - [ ] Rep counting with peak detection
