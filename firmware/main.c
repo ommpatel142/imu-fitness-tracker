@@ -26,9 +26,12 @@ Purpose : Generic application start
 */
 
 int main(void) {
+Clock_InitPll(PLL_64MHZ);  //Run the chip at 64 MHz
+UART_Init(USART2, 115200, 0);
 
    while (1){
-      
+      UART_TxStr(USART2, "Hello from Nucleo!\r\n");
+        for (volatile uint32_t i = 0; i < 2000000; i++) { }   // rough delay
    }
 
 }
