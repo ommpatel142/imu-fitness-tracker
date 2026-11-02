@@ -34,10 +34,26 @@ IMU sensor → STM32 (I²C) → UART → Python processing → .NET workout app 
 - `docs/`: diagrams, wiring, screenshots
 
 ## Roadmap
+
+### v1: Motion (in progress)
 - [x] Stream test data from STM32 over UART
+- [x] Python data simulator matching firmware output
+- [x] Live plot of IMU data
+- [x] Rep counter (moving average + hysteresis)
 - [ ] Read MPU6050 over I²C
-- [ ] Capture and plot data in Python
-- [ ] Rep counting with peak detection
+- [ ] Fixed sample rate using a hardware timer
+- [ ] Step counting
 - [ ] Gesture classification
-- [ ] .NET workout log app
+
+### v2: Heart
+- [ ] MAX30102 on the same I²C bus
+- [ ] Heart rate and HRV
+
+### v3: Wireless
+- [ ] Bluetooth + battery
+
+### v4: Insights
+- [ ] .NET workout and recovery app
+- [ ] Sleep detection
+- [ ] Strain and recovery scores
 - [ ] Data analysis of real workouts
