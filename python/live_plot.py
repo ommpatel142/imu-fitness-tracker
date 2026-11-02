@@ -1,0 +1,46 @@
+from collections import deque
+
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+from simulator import simulate
+
+WINDOW = 200
+NAMES = ["ax", "ay", "az", "gx", "gy", "gz"]
+
+source = simulate()
+next(source)  # skip header line
+
+data = {name: deque([0] * WINDOW, maxlen=WINDOW) for name in NAMES}
+
+fig, (acc_plot, gyro_plot) = plt.subplots(2, 1, sharex=True)
+
+lines = {}
+for name in ["ax", "ay", "az"]:
+    lines[name] = acc_plot.plot(data[name], label=name)[0]
+for name in ["gx", "gy", "gz"]:
+    lines[name] = gyro_plot.plot(data[name], label=name)[0]
+
+acc_plot.set_ylim(-10000, 20000)
+acc_plot.set_ylabel("Accel (raw)")
+acc_plot.legend(loc="upper right")
+
+gyro_plot.set_ylim(-3000, 3000)
+gyro_plot.set_ylabel("Gyro (raw)")
+gyro_plot.set_xlabel("Sample")
+gyro_plot.legend(loc="upper right")
+
+
+def update(frame):
+    for _ in range(2):
+        values = next(source).split(",")
+        for name, value in zip(NAMES, values):
+            data[name].append(int(value))
+
+    for name in NAMES:
+        lines[name].set_ydata(data[name])
+    return lines.values()
+
+
+anim = FuncAnimation(fig, update, interval=40, cache_frame_data=False)
+plt.show()
