@@ -51,6 +51,28 @@
     pPort->OSPEEDR &= ~(0b11 << (pin * 2));      // clear speed bits
     pPort->OSPEEDR |=  ((uint32_t)speed << (pin * 2)); // set new speed
     }
+
+  void GPIO_SetPullMode(GPIO_TypeDef* pPort, uint16_t pin, IO_PullMode mode)
+{
+  pPort->PUPDR &= ~(0b11 << (pin * 2));
+  pPort->PUPDR |=  (mode << (pin * 2));
+}
+
+void GPIO_SetType(GPIO_TypeDef* pPort, uint16_t pin, IO_Type type)
+{
+  if (type == Type_OpenDrain)
+    pPort->OTYPER |= (1 << pin);
+  else
+    pPort->OTYPER &= ~(1 << pin);
+}
+
+void GPIO_I2C_Config(GPIO_TypeDef* pPort, uint16_t pin)
+{
+  GPIO_InitAlternateF(pPort, pin, 6);        // AF6 = I2C1 on PB8/PB9
+  GPIO_SetType(pPort, pin, Type_OpenDrain);
+  GPIO_SetPullMode(pPort, pin, PullMode_PullUp);
+  GPIO_SetSpeed(pPort, pin, Speed_High);
+}
   void Delay_1Ms()
 {
     volatile uint32_t delay = 1775;

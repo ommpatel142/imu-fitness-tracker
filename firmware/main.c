@@ -15,6 +15,8 @@ Purpose : Generic application start
 #include "gpio.h"
 #include "timer.h"
 #include "uart.h"
+#include "i2c.h"
+
 
 
 /*********************************************************************

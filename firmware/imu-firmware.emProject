@@ -65,6 +65,7 @@
       <configuration Name="Common" filter="c;cpp;cxx;cc;h;s;asm;inc" />
       <file file_name="Lib/src/clock.c" />
       <file file_name="Lib/src/gpio.c" />
+      <file file_name="Lib/src/i2c.c" />
       <file file_name="main.c" />
       <file file_name="Lib/src/stopwatch.c" />
       <file file_name="Lib/src/timer.c" />
