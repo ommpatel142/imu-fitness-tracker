@@ -40,7 +40,7 @@ IMU sensor → STM32 (I²C) → UART → Python processing → .NET workout app 
 - [x] Python data simulator matching firmware output
 - [x] Live plot of IMU data
 - [x] Rep counter (moving average + hysteresis)
-- [ ] Read MPU6050 over I²C
+- [x] Read MPU6050 over I²C
 - [ ] Fixed sample rate using a hardware timer
 - [ ] Step counting
 - [ ] Gesture classification
