@@ -5,12 +5,12 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 from rep_counter import RepCounter
-from simulator import simulate
+from serial_source import read_serial
 
 WINDOW = 200
 NAMES = ["ax", "ay", "az", "gx", "gy", "gz"]
 
-source = simulate()
+source = read_serial("/dev/cu.usbmodem0007765822641")
 next(source)  # skip header line
 counter = RepCounter()
 
@@ -28,11 +28,11 @@ for name in ["gx", "gy", "gz"]:
 rep_line = acc_plot.plot(rep_marks, "ro", label="rep")[0]
 title = acc_plot.set_title("Reps: 0", fontsize=14, fontweight="bold")
 
-acc_plot.set_ylim(-10000, 20000)
+acc_plot.set_ylim(-33000, 33000)
 acc_plot.set_ylabel("Accel (raw)")
 acc_plot.legend(loc="lower right", ncol=4, fontsize=8)
 
-gyro_plot.set_ylim(-3000, 3000)
+gyro_plot.set_ylim(-33000, 33000)
 gyro_plot.set_ylabel("Gyro (raw)")
 gyro_plot.set_xlabel("Sample")
 gyro_plot.legend(loc="upper right")
