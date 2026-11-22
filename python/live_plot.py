@@ -57,4 +57,5 @@ def update(frame):
 
 
 anim = FuncAnimation(fig, update, interval=40, cache_frame_data=False)
+plt.tight_layout()
 plt.show()
